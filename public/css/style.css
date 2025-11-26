@@ -1,0 +1,374 @@
+/* === Thème global football sombre & moderne === */
+:root {
+    --bg-main: #020817;
+    --bg-alt: #050f25;
+    --bg-card: #071325;
+    --accent-green: #22c55e;
+    --accent-green-soft: rgba(34, 197, 94, 0.12);
+    --accent-blue: #38bdf8;
+    --text-main: #f9fafb;
+    --text-muted: #9ca3af;
+    --border-subtle: rgba(148, 163, 184, 0.25);
+    --danger: #f97373;
+    --radius-lg: 14px;
+    --radius-full: 999px;
+    --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.7);
+    --shadow-card: 0 12px 30px rgba(15, 23, 42, 0.75);
+    --transition-fast: 0.18s ease-out;
+    --transition-slow: 0.28s ease;
+}
+
+/* Reset simple */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top left, #0f172a 0, #020617 50%, #000 100%);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Liens */
+a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--accent-green);
+}
+
+/* === NAVBAR === */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 5vw;
+    background: linear-gradient(90deg, rgba(15,23,42,0.96), rgba(2,6,23,0.96));
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    backdrop-filter: blur(14px);
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo {
+    height: 42px;
+    width: auto;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.7));
+}
+
+.navbar-links ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navbar-links a {
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.navbar-links a:hover {
+    color: var(--accent-green);
+}
+
+/* Bouton principal réutilisable */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 1.4rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(34, 197, 94, 0.9);
+    background: radial-gradient(circle at 0 0, rgba(34, 197, 94, 0.4), rgba(16, 185, 129, 0.1)),
+                linear-gradient(90deg, #22c55e, #0ea5e9);
+    color: #020617;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(34, 197, 94, 0.35);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 18px 45px rgba(34, 197, 94, 0.5);
+    filter: brightness(1.05);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 18px rgba(34, 197, 94, 0.35);
+}
+
+/* === Contenu principal === */
+main,
+.container {
+    width: 100%;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 2.5rem auto 3rem auto;
+    padding: 0 1.5rem;
+}
+
+/* Titres */
+h1 {
+    text-align: center;
+    font-size: clamp(2.4rem, 4vw, 3.1rem);
+    line-height: 1.1;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #22c55e, #38bdf8);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+h2 {
+    text-align: center;
+    font-size: 1.35rem;
+    margin-top: 0.75rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+
+/* Texte */
+p {
+    font-size: 0.97rem;
+    color: var(--text-muted);
+}
+
+/* === Grille des équipes sur la page d'accueil === */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+}
+
+.team-card {
+    position: relative;
+    background: radial-gradient(circle at 0 0, rgba(34, 197, 94, 0.17), rgba(15, 23, 42, 0.96));
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
+    padding: 1.3rem 1.1rem 1.2rem;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    isolation: isolate;
+}
+
+.team-card::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    background-image: radial-gradient(circle at top right, rgba(56, 189, 248, 0.27) 0, transparent 65%),
+                      radial-gradient(circle at bottom left, rgba(34, 197, 94, 0.25) 0, transparent 70%);
+    opacity: 0;
+    transition: opacity var(--transition-slow);
+    z-index: -1;
+}
+
+.team-card:hover::before {
+    opacity: 1;
+}
+
+.team-logo {
+    width: 58px;
+    height: 58px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 2px solid rgba(248, 250, 252, 0.9);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.9);
+    margin-bottom: 0.35rem;
+}
+
+.logo-psg {
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.8), 0 12px 30px rgba(15,23,42, 0.9);
+}
+
+.team-card h3 {
+    color: #e5e7eb;
+    font-weight: 600;
+}
+
+.team-card p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.team-btn {
+    margin-top: 0.7rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.6);
+    background: rgba(15, 23, 42, 0.75);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.team-btn::after {
+    content: "↗";
+    font-size: 0.85em;
+    opacity: 0.8;
+}
+
+.team-btn:hover {
+    background: linear-gradient(90deg, rgba(34, 197, 94, 0.1), rgba(56, 189, 248, 0.15));
+    border-color: rgba(34, 197, 94, 0.9);
+    transform: translateY(-1px);
+}
+
+/* === Tableaux (joueurs, matchs, etc.) === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+    background: rgba(15, 23, 42, 0.82);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+thead tr {
+    background: linear-gradient(90deg, rgba(34, 197, 94, 0.18), rgba(56, 189, 248, 0.2));
+}
+
+th,
+td {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+}
+
+th {
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.78rem;
+    color: #e5e7eb;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+tbody tr:nth-child(even) {
+    background-color: rgba(15, 23, 42, 0.9);
+}
+
+tbody tr:hover {
+    background-color: rgba(34, 197, 94, 0.07);
+}
+
+td {
+    border-bottom: 1px solid rgba(15, 23, 42, 0.9);
+}
+
+/* Messages de succès / erreur */
+.alert-success,
+.bg-green-100 {
+    background: var(--accent-green-soft);
+    border: 1px solid rgba(34, 197, 94, 0.5);
+    color: var(--accent-green);
+    padding: 0.6rem 0.85rem;
+    border-radius: 0.75rem;
+    font-size: 0.9rem;
+}
+
+/* === Formulaires === */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.6rem 0.7rem;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    background: rgba(15, 23, 42, 0.85);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent-green);
+    box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.65);
+    background: #020617;
+}
+
+label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* === Footer léger si besoin (optionnel) === */
+footer {
+    margin-top: auto;
+    padding: 1rem 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(15, 23, 42, 0.9);
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    .navbar {
+        padding-inline: 1.1rem;
+    }
+
+    .navbar-links ul {
+        gap: 0.6rem;
+        font-size: 0.8rem;
+    }
+
+    h1 {
+        margin-top: 1.6rem;
+    }
+
+    .container {
+        margin-top: 1.7rem;
+        padding-inline: 1rem;
+    }
+}
